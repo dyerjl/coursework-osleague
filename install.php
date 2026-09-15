@@ -22,7 +22,9 @@
     Email VARCHAR(254) NOT NULL,
     Password VARCHAR(256) NOT NULL,
     PositionID VARCHAR(3) NOT NULL,
-    Role TINYINT(1));
+    Role TINYINT(1),
+    Goals INT(3) NOT NULL DEFAULT 0,
+    Assists INT(3) NOT NULL DEFAULT 0);
     ");
     $stmt1->execute();
     echo(" tblplayers made");
@@ -30,12 +32,12 @@
     $hashedpassword=password_hash("Password", PASSWORD_DEFAULT);
     echo($hashedpassword);
     $stmt1 = $conn->prepare("INSERT INTO tblplayers
-    (PlayerID, Firstname, Lastname, Email, Password, PositionID, Role)
+    (PlayerID, Firstname, Lastname, Email, Password, PositionID, Role, Goals, Assists)
     VALUES
-    (NULL,'Jonny', 'Dyer', 'dyer.jl@oundleschool.org.uk', :Password, 'LW', 0),
-    (NULL,'Charlie', 'Hoyle', 'hoyle.c@oundleschool.org.uk', :Password, 'ST', 2),
-    (NULL,'Oscar', 'Perring', 'perring.o@oundleschool.org.uk', :Password, 'CM', 1),
-    (NULL,'Thomas', 'Mills', 'mills.t@oundleschool.org.uk', :Password, 'RW', 0)
+    (NULL,'Jonny', 'Dyer', 'dyer.jl@oundleschool.org.uk', :Password, 'LW', 0, 5, 7),
+    (NULL,'Charlie', 'Hoyle', 'hoyle.c@oundleschool.org.uk', :Password, 'ST', 2, 9, 2),
+    (NULL,'Oscar', 'Perring', 'perring.o@oundleschool.org.uk', :Password, 'CM', 1, 0, 0),
+    (NULL,'Thomas', 'Mills', 'mills.t@oundleschool.org.uk', :Password, 'RW', 0, 7, 3)
     ");
     $stmt1->bindParam(":Password",$hashedpassword);
     $stmt1->execute();
@@ -73,7 +75,8 @@
     (PlayerID, TeamID)
     VALUES
     (1,2),
-    (4,2)
+    (4,2),
+    (2,1)
     ");
     $stmt1->execute();
 
