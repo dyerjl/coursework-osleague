@@ -51,6 +51,7 @@
     }
 
     //one of the stat buttons was pressed
+    $blocked=false;
     if(isset($_POST['action']) && $_POST['action']==='changestat'){
 
         $side=$_POST['Side'];
@@ -61,7 +62,7 @@
             $playerid=$_POST['PlayerID'];
         }
 
-        //works out which of the buttons was pressed
+        //works out which of the four buttons was pressed
         $stat="";
         $change=0;
         if(isset($_POST['addgoal'])){
@@ -72,8 +73,49 @@
             $stat="Goals";
             $change=-1;
         }
+        elseif(isset($_POST['addassist'])){
+            $stat="Assists";
+            $change=1;
+        }
+        elseif(isset($_POST['removeassist'])){
+            $stat="Assists";
+            $change=-1;
+        }
 
-        if($stat!=""){
+        //stops a total or a score being taken below zero
+        $allowed=true;
+        if($change==-1){
+
+            $stmt1=$conn->prepare("SELECT Goals,Assists FROM tblplayers WHERE PlayerID=:PlayerID");
+            $stmt1->bindParam(":PlayerID", $playerid);
+            $stmt1->execute();
+            $player=$stmt1->fetch(PDO::FETCH_ASSOC);
+
+            if($player!==false){
+                if($stat=="Goals" && $player['Goals']<1){
+                    $allowed=false;
+                }
+                if($stat=="Assists" && $player['Assists']<1){
+                    $allowed=false;
+                }
+            }
+
+            if($stat=="Goals"){
+                $stmt1=$conn->prepare("SELECT Team1Goals,Team2Goals FROM tblfixtures WHERE FixtureID=:FixtureID");
+                $stmt1->bindParam(":FixtureID", $fixtureid);
+                $stmt1->execute();
+                $score=$stmt1->fetch(PDO::FETCH_ASSOC);
+
+                if($side=="Home" && $score['Team1Goals']<1){
+                    $allowed=false;
+                }
+                if($side=="Away" && $score['Team2Goals']<1){
+                    $allowed=false;
+                }
+            }
+        }
+
+        if($stat!="" && $allowed==true){
 
             //changes the player's total
             if($stat=="Goals"){
@@ -98,6 +140,9 @@
                 $stmt1->bindParam(":FixtureID", $fixtureid);
                 $stmt1->execute();
             }
+        }
+        elseif($stat!=""){
+            $blocked=true;
         }
     }
 
@@ -202,6 +247,33 @@
             <?php } ?>
         </table>
 
+        <!-- Home team stat buttons -->
+         <form method="post">
+            <input type="hidden" name="action" value="changestat">
+            <input type="hidden" name="FixtureID" value="<?php echo($fixture['FixtureID']); ?>">
+            <input type="hidden" name="Side" value="Home">
+            Player: <select name="PlayerID">
+                <?php foreach($homeplayers as $homeplayer){ ?>
+                    <option value="<?php echo($homeplayer['PlayerID']); ?>" <?php if($homeplayer['PlayerID']==$chosenplayer){ echo("selected"); } ?>><?php echo($homeplayer['Firstname'].' '.$homeplayer['Lastname']); ?></option>
+                <?php } ?>
+                </select>
+            <input type="submit" name="addgoal" value="+ goal">
+            <input type="submit" name="removegoal" value="- goal">
+            <input type="submit" name="addassist" value="+ assist">
+            <input type="submit" name="removeassist" value="- assist">
+         </form>
+
+         <!-- Home team own goal -->
+         <form method="post">
+            <input type="hidden" name="action" value="changestat">
+            <input type="hidden" name="FixtureID" value="<?php echo($fixture['FixtureID']); ?>">
+            <input type="hidden" name="Side" value="Home">
+            <input type="hidden" name="PlayerID" value="0">
+            Own goal for the home team:
+            <input type="submit" name="addgoal" value="+ own goal">
+            <input type="submit" name="removegoal" value="- own goal">
+         </form>
+
         <h3>Away team players</h3>
         <table border="1">
             <tr>
@@ -217,6 +289,33 @@
                 </tr>
             <?php } ?>
         </table>
+
+        <!-- Away team stat buttons -->
+         <form method="post">
+            <input type="hidden" name="action" value="changestat">
+            <input type="hidden" name="FixtureID" value="<?php echo($fixture['FixtureID']); ?>">
+            <input type="hidden" name="Side" value="Away">
+            Player: <select name="PlayerID">
+                <?php foreach($awayplayers as $awayplayer){ ?>
+                    <option value="<?php echo($awayplayer['PlayerID']); ?>" <?php if($awayplayer['PlayerID']==$chosenplayer){ echo("selected"); } ?>><?php echo($awayplayer['Firstname'].' '.$awayplayer['Lastname']); ?></option>
+                <?php } ?>
+                </select>
+            <input type="submit" name="addgoal" value="+ goal">
+            <input type="submit" name="removegoal" value="- goal">
+            <input type="submit" name="addassist" value="+ assist">
+            <input type="submit" name="removeassist" value="- assist">
+         </form>
+
+         <!-- Away team own goal -->
+         <form method="post">
+            <input type="hidden" name="action" value="changestat">
+            <input type="hidden" name="FixtureID" value="<?php echo($fixture['FixtureID']); ?>">
+            <input type="hidden" name="Side" value="Away">
+            <input type="hidden" name="PlayerID" value="0">
+            Own goal for the away team:
+            <input type="submit" name="addgoal" value="+ own goal">
+            <input type="submit" name="removegoal" value="- own goal">
+         </form>
 
     <?php } ?>
 
