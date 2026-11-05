@@ -17,6 +17,7 @@
                 $_SESSION["firstname"]=$row["Firstname"];
                 $_SESSION["loggedinuser"]=$row["PlayerID"];
                 $_SESSION["role"]=$row["Role"];
+                header('location: index.php');
             }
             else{
                 echo("invalid password");
