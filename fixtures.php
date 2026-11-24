@@ -5,13 +5,13 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Your site styles (optional but recommended for consistency) -->
-    <link href="css/site.css" rel="stylesheet">
+    <link href="site.css" rel="stylesheet">
 </head>
 <?php
     session_start(); 
     include_once("connection.php");
     include 'navbar.php';
-
+    print_r($_SESSION);
 
     //checks if the logged in user is a league manager
     $leaguemanager=false;
