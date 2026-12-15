@@ -1,5 +1,6 @@
 <?php
     session_start(); 
+    include 'navbar.php';
 
     //stops anyone who is not a league manager from opening this page
     if(!isset($_SESSION["role"]) || $_SESSION["role"]!=2){
@@ -208,7 +209,7 @@
         <p>No fixture found.</p>
 
     <?php } else{ ?>
-        <h3>Edit fixture <?php echo($fixture['FixtureID']); ?></h3>
+        <h3>Edit fixture</h3>
         <form method="post">
 
             <input type="hidden" name="action" value="update">

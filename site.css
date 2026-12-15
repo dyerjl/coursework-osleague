@@ -1,18 +1,25 @@
-.navbar-custom { 
-    
+.navbar-custom {
     background-color: #002F63;
-    
 }
 
-.navbar-custom #navbarnav { 
+/* Navbar link text */
+.navbar-custom .nav-link {
     color: white;
-    
 }
 
-li {
-    color: white;
+/* Navbar link hover */
+.navbar-custom .nav-link:hover {
+    color: #cccccc;
 }
 
 body {
-    color: white;
+    padding-top: 70px;
+    padding-left: 10px;
 }
+
+.card-header {
+    background-color: #002855;
+    color: white;
+    font-weight: 600;
+}
+

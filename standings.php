@@ -1,6 +1,7 @@
 <?php
     session_start(); 
     include_once("calculatestandings.php");
+    include 'navbar.php';
 
     //gets league table from caluclate page
     $sortedtable=calculatestandings($conn);

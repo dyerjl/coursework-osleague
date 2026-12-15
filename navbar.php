@@ -9,12 +9,10 @@
 
     <?php
     session_start();
-    echo("<br><br><br><br>");
-    print_r($_SESSION);
     ?>
 <nav class="navbar navbar-expand-lg navbar-custom fixed-top shadow-sm">
     <div class="container">
-        <div class="collapse navbar-collapse" id="navbarNav">
+        <div class="collapse navbar-collapse" id="navbarnav">
 
             <!-- Left / Center Nav -->
             <ul class="navbar-nav ms-auto me-3">

@@ -1,3 +1,7 @@
+<?php
+  include 'navbar.php';
+?>
+
 <!DOCTYPE HTML>
 <head>
   <!-- Latest compiled and minified CSS -->
